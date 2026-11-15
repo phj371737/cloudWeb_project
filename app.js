@@ -1,0 +1,58 @@
+const path = require('path');
+require('dotenv').config();
+
+const express = require('express');
+const session = require('express-session');
+const { pool, testConnection } = require('./config/database');
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+
+// JSON 데이터 처리
+app.use(express.json());
+
+// 로그인 세션 설정
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        secure: false, // localhost 개발용
+        sameSite: 'lax',
+        maxAge: 1000 * 60 * 60
+    }
+}));
+
+// public 폴더의 정적 파일 제공
+app.use(express.static(path.join(__dirname, 'public')));
+
+// 데이터베이스 연결 확인
+app.get('/api/db-check', async (req, res) => {
+    try {
+        const [rows] = await pool.query('SELECT 1 AS result');
+
+        res.json({
+            success: true,
+            message: 'MySQL 연결 성공!',
+            result: rows[0].result
+        });
+    } catch (error) {
+        console.error('DB 확인 실패:', error.message);
+
+        res.status(500).json({
+            success: false,
+            message: 'MySQL 연결 실패'
+        });
+    }
+});
+
+// 로그인 라우터 연결
+const authRouter = require('./routes/auth');
+app.use('/auth', authRouter);
+
+// 서버 실행
+app.listen(PORT, async () => {
+    console.log(`Express 서버 실행: http://localhost:${PORT}`);
+    await testConnection();
+});

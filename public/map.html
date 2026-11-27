@@ -1,0 +1,49 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>기업 정보 및 지도 - My Portfolio</title>
+
+    <link rel="stylesheet" href="/map.css">
+
+    <!-- 네이버 지도 API -->
+    <script
+        type="text/javascript"
+        src="https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId=ytuv9b0sj4">
+    </script>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">MY PORTFOLIO</a>
+        <a href="/dashboard" class="back-button">대시보드로 돌아가기</a>
+    </header>
+
+    <main class="map-container">
+        <section class="map-heading">
+            <span class="eyebrow">COMPANY INFORMATION</span>
+            <h1>기업 정보 및 지도</h1>
+            <p>관심 있는 기업의 위치와 정보를 확인해 보세요.</p>
+        </section>
+
+        
+<section class="map-section">
+    <div class="search-area">
+        <input
+            type="text"
+            id="company-search"
+            placeholder="기업명을 입력하세요 (예: 네이버)"
+        >
+        <button id="search-button">검색</button>
+    </div>
+
+    <p id="search-message"></p>
+
+    <div id="map"></div>
+</section>
+    </main>
+
+    <script src="/map.js"></script>
+</body>
+</html>

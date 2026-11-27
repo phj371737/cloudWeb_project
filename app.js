@@ -51,6 +51,12 @@ app.get('/api/db-check', async (req, res) => {
 const authRouter = require('./routes/auth');
 app.use('/auth', authRouter);
 
+const companiesRouter = require('./routes/companies');
+app.use('/api/companies', companiesRouter);
+
+const geocodingRouter = require('./routes/geocoding');
+app.use('/api/geocode', geocodingRouter);
+
 // 로그인한 사용자만 대시보드 접근 가능
 app.get('/dashboard', (req, res) => {
     if (!req.session.user) {

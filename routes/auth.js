@@ -122,7 +122,7 @@ router.get('/google/callback', async (req, res) => {
                     return res.status(500).send('로그인 정보 저장에 실패했습니다.');
                 }
 
-                res.redirect('/auth/me');
+                res.redirect('/dashboard');
             });
         });
 
@@ -273,7 +273,7 @@ router.get('/kakao/callback', async (req, res) => {
                     return res.status(500).send('로그인 정보 저장에 실패했습니다.');
                 }
 
-                res.redirect('/auth/me');
+                res.redirect('/dashboard');
             });
         });
 
@@ -312,7 +312,7 @@ router.get('/logout', (req, res) => {
         }
 
         res.clearCookie('connect.sid');
-        res.send('로그아웃 성공! <a href="/">홈으로 돌아가기</a>');
+        res.redirect('/');
     });
 });
 

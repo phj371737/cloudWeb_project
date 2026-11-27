@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio - 대시보드</title>
+    <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+    <header class="navbar">
+        <a href="/" class="logo">MY PORTFOLIO</a>
+
+        <div class="user-area">
+            <span id="user-name">사용자</span>
+            <a href="/auth/logout" class="logout-button">로그아웃</a>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <span class="eyebrow">YOUR CAREER, YOUR STORY</span>
+            <h1>나만의 포트폴리오를 관리해 보세요.</h1>
+            <p id="welcome-message">
+                나의 경험과 역량을 한곳에서 관리할 수 있어요.
+            </p>
+        </section>
+
+        <section class="menu-section">
+            <h2>나의 포트폴리오</h2>
+            <div class="menu-grid">
+
+                <article class="menu-card">
+                    <span class="menu-icon">📁</span>
+                    <h3>포트폴리오 관리</h3>
+                    <p>자기소개, 프로젝트, 자격증과 활동 이력을 관리해 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">📊</span>
+                    <h3>역량 분석</h3>
+                    <p>나의 역량을 분석하고 그래프로 확인해 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">🏢</span>
+                    <h3>기업 정보 및 지도</h3>
+                    <p>관심 있는 기업의 정보와 위치를 확인해 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">🤖</span>
+                    <h3>AI 경험 추천</h3>
+                    <p>목표 기업과 직무에 맞는 경험을 추천받아 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">🔗</span>
+                    <h3>포트폴리오 공유</h3>
+                    <p>완성한 포트폴리오를 다른 사람과 공유해 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">👤</span>
+                    <h3>내 정보</h3>
+                    <p>현재 로그인한 계정 정보를 확인해 보세요.</p>
+                    <span class="coming-soon">준비 중</span>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>MY PORTFOLIO © 2026. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // 로그인한 사용자 정보 표시
+        fetch('/auth/me')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('로그인 정보를 확인할 수 없습니다.');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const user = data.user;
+                document.getElementById('user-name').textContent =
+                    user.name || '사용자';
+
+                document.getElementById('welcome-message').textContent =
+                    `${user.name || '사용자'}님, 오늘도 나만의 포트폴리오를 완성해 보세요!`;
+            })
+            .catch(error => {
+                console.error(error);
+                window.location.href = '/';
+            });
+    </script>
+</body>
+</html>

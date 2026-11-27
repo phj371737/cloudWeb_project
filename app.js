@@ -51,6 +51,15 @@ app.get('/api/db-check', async (req, res) => {
 const authRouter = require('./routes/auth');
 app.use('/auth', authRouter);
 
+// 로그인한 사용자만 대시보드 접근 가능
+app.get('/dashboard', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
+});
+
 // 서버 실행
 app.listen(PORT, async () => {
     console.log(`Express 서버 실행: http://localhost:${PORT}`);

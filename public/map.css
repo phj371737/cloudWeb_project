@@ -6,9 +6,18 @@
 }
 
 body {
-    font-family: 'Noto Sans KR', sans-serif;
+    font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
     background: #f5f7fb;
     color: #263248;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+button {
+    cursor: pointer;
 }
 
 .navbar {
@@ -34,14 +43,18 @@ body {
     font-size: 14px;
 }
 
+.back-button:hover {
+    color: #315d9b;
+}
+
 .map-container {
     max-width: 1200px;
-    margin: 60px auto;
+    margin: 55px auto;
     padding: 0 24px;
 }
 
 .map-heading {
-    margin-bottom: 28px;
+    margin-bottom: 30px;
 }
 
 .eyebrow {
@@ -54,6 +67,7 @@ body {
 .map-heading h1 {
     margin: 12px 0;
     font-size: 32px;
+    letter-spacing: -1px;
 }
 
 .map-heading p {
@@ -61,38 +75,146 @@ body {
     font-size: 15px;
 }
 
-.map-section {
-    padding: 18px;
+/* 기업 등록 및 수정 영역 */
+.company-register {
+    margin-bottom: 28px;
+    padding: 30px;
     background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    box-shadow: 0 8px 30px rgba(30, 50, 80, 0.05);
+}
+
+.company-register h2 {
+    margin-bottom: 8px;
+    font-size: 21px;
+    color: #263b5c;
+}
+
+.company-register > p {
+    margin-bottom: 24px;
+    color: #8995a8;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34445d;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.form-group input {
+    width: 100%;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #263248;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group input:focus {
+    border-color: #5478b8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(84, 120, 184, 0.10);
+}
+
+.form-group input[readonly] {
+    background: #f3f5f9;
+    cursor: default;
+}
+
+.form-group input::placeholder {
+    color: #a5afbd;
+}
+
+.address-search-area {
+    display: flex;
+    gap: 10px;
+}
+
+.address-search-area input {
+    flex: 1;
+    min-width: 0;
+}
+
+.address-search-area button {
+    flex-shrink: 0;
+    padding: 0 20px;
+    border: none;
+    border-radius: 9px;
+    background: #eaf0fa;
+    color: #315d9b;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.address-search-area button:hover {
+    background: #dce7f8;
+}
+
+#company-form > button[type="submit"] {
+    width: 100%;
+    height: 48px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 9px;
+    background: #315d9b;
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+#company-form > button[type="submit"]:hover {
+    background: #244878;
+}
+
+#company-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#register-message {
+    min-height: 20px;
+    margin: 12px 0 0;
+    color: #5478b8;
+    font-size: 13px;
+}
+
+/* 수정 모드 */
+.company-register.edit-mode {
+    border-color: #9bb4dc;
+    box-shadow: 0 8px 30px rgba(49, 93, 155, 0.09);
+}
+
+.form-action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-action-buttons button {
+    flex: 1;
+}
+
+/* 지도 및 검색 영역 */
+.map-section {
+    padding: 20px;
+    background: white;
+    border: 1px solid #e8edf4;
     border-radius: 18px;
     box-shadow: 0 8px 30px rgba(30, 50, 80, 0.07);
 }
-
-#map {
-    width: 100%;
-    height: 550px;
-    border-radius: 12px;
-}
-
-@media (max-width: 600px) {
-    .navbar {
-        padding: 0 5%;
-    }
-
-    .map-container {
-        margin: 35px auto;
-        padding: 0 16px;
-    }
-
-    .map-heading h1 {
-        font-size: 25px;
-    }
-
-    #map {
-        height: 420px;
-    }
-}
-
 
 .search-area {
     display: flex;
@@ -121,7 +243,7 @@ body {
     background: #315d9b;
     color: white;
     font-weight: 600;
-    cursor: pointer;
+    transition: 0.2s;
 }
 
 .search-area button:hover {
@@ -133,4 +255,139 @@ body {
     margin-bottom: 8px;
     color: #7c899d;
     font-size: 13px;
+}
+
+#map {
+    width: 100%;
+    height: 550px;
+    border-radius: 12px;
+}
+
+/* 기업 정보창 버튼 */
+.company-info-actions {
+    display: flex;
+    gap: 7px;
+    margin-top: 12px;
+}
+
+.company-info-actions button {
+    padding: 7px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.info-edit-button {
+    background: #eaf0fa;
+    color: #315d9b;
+}
+
+.info-delete-button {
+    background: #fff0f0;
+    color: #d64b4b;
+}
+
+.info-edit-button:hover {
+    background: #dce7f8;
+}
+
+.info-delete-button:hover {
+    background: #ffe0e0;
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    .back-button {
+        font-size: 12px;
+    }
+
+    .map-container {
+        margin: 35px auto;
+        padding: 0 16px;
+    }
+
+    .map-heading h1 {
+        font-size: 25px;
+    }
+
+    .company-register {
+        padding: 22px 18px;
+    }
+
+    .company-register h2 {
+        font-size: 19px;
+    }
+
+    .address-search-area {
+        gap: 7px;
+    }
+
+    .address-search-area button {
+        padding: 0 13px;
+        font-size: 12px;
+    }
+
+    .map-section {
+        padding: 13px;
+    }
+
+    .search-area {
+        gap: 7px;
+    }
+
+    .search-area button {
+        padding: 0 17px;
+    }
+
+    #map {
+        height: 420px;
+    }
+}
+
+/* 등록 및 수정 버튼 배치 */
+.form-action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.form-action-buttons button {
+    flex: 1;
+    height: 48px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: 0.2s;
+}
+
+.form-action-buttons #company-submit-button {
+    background: #315d9b;
+    color: white;
+}
+
+.form-action-buttons #company-submit-button:hover {
+    background: #244878;
+}
+
+.form-action-buttons #cancel-edit-button {
+    background: #e9edf4;
+    color: #52647d;
+}
+
+.form-action-buttons #cancel-edit-button:hover {
+    background: #dce3ed;
+}
+
+#cancel-edit-button[hidden] {
+    display: none;
 }

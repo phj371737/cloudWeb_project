@@ -8,3 +8,4 @@ git --version# cloudWeb_project
 - 개발 환경: VS Code
 - 저장소: GitHub
 - 서버: AWS EC2
+- 사이트 링크: https://52793437.duckdns.org

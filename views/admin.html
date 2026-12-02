@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>관리자 페이지 - My Portfolio</title>
+    <link rel="stylesheet" href="/style.css">
+
+    <style>
+        .admin-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .admin-table th,
+        .admin-table td {
+            padding: 14px 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            white-space: nowrap;
+        }
+
+        .admin-table th {
+            background: #f5f7fb;
+            font-weight: 600;
+        }
+
+        .admin-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .admin-message {
+            margin-top: 16px;
+            color: #666;
+        }
+
+        .role-label {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            background: #eef2ff;
+            color: #4f46e5;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar">
+        <a href="/dashboard" class="logo">MY PORTFOLIO</a>
+        <a href="/dashboard">대시보드로 돌아가기</a>
+    </header>
+
+    <main class="dashboard">
+        <section class="welcome">
+            <span class="eyebrow">ADMINISTRATOR</span>
+            <h1>관리자 페이지</h1>
+            <p>서비스 운영과 회원 관리를 위한 공간입니다.</p>
+        </section>
+
+        <section class="menu-section">
+            <h2>회원 관리</h2>
+            <p>가입한 회원의 계정 정보와 권한을 확인할 수 있습니다.</p>
+
+            <div class="admin-table-wrap">
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>계정 유형</th>
+                            <th>이름</th>
+                            <th>이메일</th>
+                            <th>로그인 방식</th>
+                            <th>권한</th>
+                            <th>가입일</th>
+                        </tr>
+                    </thead>
+                    <tbody id="member-list">
+                        <tr>
+                            <td colspan="6">회원 정보를 불러오는 중...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p id="admin-message" class="admin-message"></p>
+        </section>
+        
+        <section class="menu-section">
+            <h2>사용자 분석</h2>
+            <p>
+                사이트 방문 및 사용자 활동 데이터를 확인하는 영역입니다.
+            </p>
+
+            <div class="menu-grid">
+                <article class="menu-card">
+                    <span class="menu-icon">👥</span>
+                    <h3>방문자 분석</h3>
+                    <p>사이트 방문자 수와 방문 흐름을 확인합니다.</p>
+                    <span class="coming-soon">GA 연동 예정</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">📈</span>
+                    <h3>페이지 분석</h3>
+                    <p>사용자가 자주 방문하는 페이지를 확인합니다.</p>
+                    <span class="coming-soon">GA 연동 예정</span>
+                </article>
+
+                <article class="menu-card">
+                    <span class="menu-icon">⏱️</span>
+                    <h3>사용자 활동</h3>
+                    <p>사이트 내 사용자 활동과 이용 흐름을 분석합니다.</p>
+                    <span class="coming-soon">GA 연동 예정</span>
+                </article>
+            </div>
+
+            <p class="admin-message">
+                분석 데이터는 Google Analytics 연동 완료 후 표시됩니다.
+            </p>
+        </section>
+
+    </main>
+
+    <script>
+        const memberList = document.getElementById('member-list');
+        const adminMessage = document.getElementById('admin-message');
+
+        function addCell(row, value) {
+            const cell = document.createElement('td');
+            cell.textContent = value ?? '-';
+            row.appendChild(cell);
+        }
+
+        function formatDate(value) {
+            if (!value) return '-';
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return '-';
+            }
+
+            return date.toLocaleDateString('ko-KR');
+        }
+
+        fetch('/api/admin/users')
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('회원 목록을 불러오지 못했습니다.');
+                }
+
+                return response.json();
+            })
+            .then(data => {
+                memberList.innerHTML = '';
+
+                const members = [
+                    ...(data.localUsers || []).map(user => ({
+                        ...user,
+                        accountType: '일반 계정'
+                    })),
+                    ...(data.socialUsers || []).map(user => ({
+                        ...user,
+                        accountType: '소셜 계정'
+                    }))
+                ];
+
+                if (members.length === 0) {
+                    const row = document.createElement('tr');
+                    const cell = document.createElement('td');
+
+                    cell.colSpan = 6;
+                    cell.textContent = '등록된 회원이 없습니다.';
+
+                    row.appendChild(cell);
+                    memberList.appendChild(row);
+                    return;
+                }
+
+                members.forEach(user => {
+                    const row = document.createElement('tr');
+
+                    addCell(row, user.accountType);
+                    addCell(row, user.name);
+                    addCell(row, user.email);
+                    addCell(row, user.provider);
+                    addCell(row, user.role);
+                    addCell(row, formatDate(user.created_at));
+
+                    memberList.appendChild(row);
+                });
+
+                adminMessage.textContent =
+                    `총 ${members.length}명의 회원이 등록되어 있습니다.`;
+            })
+            .catch(error => {
+                console.error('회원 목록 표시 오류:', error);
+                memberList.innerHTML = '';
+
+                const row = document.createElement('tr');
+                const cell = document.createElement('td');
+
+                cell.colSpan = 6;
+                cell.textContent = '회원 목록을 불러오는 데 실패했습니다.';
+
+                row.appendChild(cell);
+                memberList.appendChild(row);
+            });
+    </script>
+</body>
+</html>

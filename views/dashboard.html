@@ -104,5 +104,46 @@
                 window.location.href = '/';
             });
     </script>
+
+<script>
+    fetch('/auth/me')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('로그인 정보 확인 실패');
+            }
+            return response.json();
+        })
+        .then(data => {
+            // 실제 로그인 정보는 data.user 안에 있음
+            const user = data.user;
+
+            if (!user || user.role !== 'admin') {
+                return;
+            }
+
+            const menuGrid = document.querySelector('.menu-grid');
+
+            if (!menuGrid) {
+                return;
+            }
+
+            const adminCard = document.createElement('a');
+            adminCard.href = '/admin';
+            adminCard.className = 'menu-card';
+
+            adminCard.innerHTML = `
+                <span class="menu-icon">🛠️</span>
+                <h3>관리자 페이지</h3>
+                <p>회원 정보와 서비스 운영을 관리해 보세요.</p>
+                <span class="coming-soon">관리자 전용</span>
+            `;
+
+            menuGrid.appendChild(adminCard);
+        })
+        .catch(error => {
+            console.error('관리자 메뉴 표시 오류:', error);
+        });
+</script>
 </body>
 </html>
+

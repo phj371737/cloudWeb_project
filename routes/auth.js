@@ -1,6 +1,7 @@
 const axios = require('axios');
 const express = require('express');
 const crypto = require('crypto');
+const bcrypt = require('bcryptjs');
 const { OAuth2Client } = require('google-auth-library');
 const { pool } = require('../config/database');
 
@@ -287,6 +288,156 @@ router.get('/kakao/callback', async (req, res) => {
     }
 });
 
+
+/* 일반 회원가입 */
+router.post('/register', async (req, res) => {
+    try {
+        const { name, email, password } = req.body;
+
+        // 입력값 확인
+        if (!name || !email || !password) {
+            return res.status(400).json({
+                message: '이름, 이메일, 비밀번호를 모두 입력해 주세요.'
+            });
+        }
+
+        const trimmedName = name.trim();
+        const normalizedEmail = email.trim().toLowerCase();
+
+        if (!trimmedName || !normalizedEmail) {
+            return res.status(400).json({
+                message: '이름과 이메일을 확인해 주세요.'
+            });
+        }
+
+        if (password.length < 8) {
+            return res.status(400).json({
+                message: '비밀번호는 8자 이상이어야 합니다.'
+            });
+        }
+
+        // 이미 가입된 이메일인지 확인
+        const [existingUsers] = await pool.query(
+            'SELECT id FROM users WHERE email = ?',
+            [normalizedEmail]
+        );
+
+        if (existingUsers.length > 0) {
+            return res.status(409).json({
+                message: '이미 가입된 이메일입니다.'
+            });
+        }
+
+        // 비밀번호를 해시 처리
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        // 회원 정보 저장
+        await pool.query(
+            `INSERT INTO users (email, password, name, provider)
+             VALUES (?, ?, ?, 'local')`,
+            [normalizedEmail, hashedPassword, trimmedName]
+        );
+
+        return res.status(201).json({
+            message: '회원가입이 완료되었습니다.'
+        });
+
+    } catch (error) {
+        console.error('회원가입 오류:', error);
+
+        return res.status(500).json({
+            message: '회원가입 중 오류가 발생했습니다.'
+        });
+    }
+});
+
+/* 일반 로그인 */
+router.post('/login', async (req, res) => {
+    try {
+        const { email, password } = req.body;
+
+        if (!email || !password) {
+            return res.status(400).json({
+                message: '이메일과 비밀번호를 입력해 주세요.'
+            });
+        }
+
+        const normalizedEmail = email.trim().toLowerCase();
+
+        // 이메일로 회원 조회
+        const [users] = await pool.query(
+            `SELECT id, email, password, name, role
+             FROM users
+             WHERE email = ? AND provider = 'local'`,
+            [normalizedEmail]
+        );
+
+        if (users.length === 0) {
+            return res.status(401).json({
+                message: '이메일 또는 비밀번호가 올바르지 않습니다.'
+            });
+        }
+
+        const user = users[0];
+
+        // 입력한 비밀번호와 저장된 해시 비교
+        const passwordMatches = await bcrypt.compare(
+            password,
+            user.password
+        );
+
+        if (!passwordMatches) {
+            return res.status(401).json({
+                message: '이메일 또는 비밀번호가 올바르지 않습니다.'
+            });
+        }
+
+        // 세션을 새로 생성하여 로그인 처리
+        req.session.regenerate((error) => {
+            if (error) {
+                console.error('세션 생성 오류:', error);
+
+                return res.status(500).json({
+                    message: '로그인 처리 중 오류가 발생했습니다.'
+                });
+            }
+
+            req.session.user = {
+                userId: user.id,
+                memberId: null,
+                accountType: 'local',
+                provider: 'local',
+                providerId: `local:${user.id}`,
+                name: user.name,
+                email: user.email,
+                profileImage: null,
+                role: user.role
+            };
+
+            req.session.save((saveError) => {
+                if (saveError) {
+                    console.error('세션 저장 오류:', saveError);
+
+                    return res.status(500).json({
+                        message: '로그인 처리 중 오류가 발생했습니다.'
+                    });
+                }
+
+                return res.json({
+                    message: '로그인되었습니다.',
+                    redirect: '/dashboard'
+                });
+            });
+        });
+
+    } catch (error) {
+        console.error('로그인 오류:', error);
+
+        return res.status(500).json({
+            message: '로그인 중 오류가 발생했습니다.'
+        });
+    }
+});
 
 // 현재 로그인한 사용자 확인
 router.get('/me', (req, res) => {

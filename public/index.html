@@ -36,15 +36,94 @@
         <section class="login-section" id="login">
             <div class="login-card">
                 <h2>반가워요!</h2>
-                <p>소셜 계정으로 간편하게 로그인하세요.</p>
+                <p>계정으로 로그인하거나 새 계정을 만들어 보세요.</p>
 
-                <a href="/auth/kakao" class="login-button kakao">
-                    카카오로 시작하기
-                </a>
+<!-- 일반 로그인 -->
+<form id="login-form">
+    <h3>이메일 로그인</h3>
 
-                <a href="/auth/google" class="login-button google">
-                    Google로 시작하기
-                </a>
+    <input
+        type="email"
+        id="login-email"
+        placeholder="이메일"
+        autocomplete="email"
+        required
+    >
+
+    <input
+        type="password"
+        id="login-password"
+        placeholder="비밀번호"
+        autocomplete="current-password"
+        required
+    >
+
+    <button type="submit" class="login-button">
+        로그인
+    </button>
+
+    <p id="login-message" class="form-message"></p>
+</form>
+
+<!-- 회원가입 화면으로 이동 -->
+<div class="signup-link">
+    <span>아직 계정이 없으신가요?</span>
+    <button type="button" id="show-signup">
+        회원가입
+    </button>
+</div>
+
+<!-- 일반 회원가입 -->
+<form id="signup-form" hidden>
+    <h3>회원가입</h3>
+
+    <input
+        type="text"
+        id="signup-name"
+        placeholder="이름"
+        autocomplete="name"
+        required
+    >
+
+    <input
+        type="email"
+        id="signup-email"
+        placeholder="이메일"
+        autocomplete="email"
+        required
+    >
+
+    <input
+        type="password"
+        id="signup-password"
+        placeholder="비밀번호 (8자 이상)"
+        autocomplete="new-password"
+        minlength="8"
+        required
+    >
+
+    <button type="submit" class="login-button">
+        가입하기
+    </button>
+
+    <p id="signup-message" class="form-message"></p>
+
+    <button type="button" id="show-login">
+        로그인으로 돌아가기
+    </button>
+</form>
+
+<div class="social-login">
+    <p>또는 소셜 계정으로 간편하게 로그인하세요.</p>
+
+    <a href="/auth/kakao" class="login-button kakao">
+        카카오로 시작하기
+    </a>
+
+    <a href="/auth/google" class="login-button google">
+        Google로 시작하기
+    </a>
+</div>
             </div>
         </section>
 
@@ -86,5 +165,6 @@
     <footer>
         <p>MY PORTFOLIO © 2026. All rights reserved.</p>
     </footer>
+    <script src="/auth.js"></script>
 </body>
 </html>

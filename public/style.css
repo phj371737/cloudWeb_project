@@ -233,3 +233,115 @@ footer {
         padding: 65px 7%;
     }
 }
+
+
+/* =========================
+   일반 로그인 / 회원가입 폼
+========================= */
+
+.login-card form {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.login-card form h3 {
+    margin-bottom: 18px;
+    font-size: 17px;
+    color: #202638;
+}
+
+.login-card input {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 12px;
+    border: 1px solid #e1e5ef;
+    border-radius: 8px;
+    background: #fbfcff;
+    color: #202638;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.login-card input:focus {
+    border-color: #5268d8;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(82, 104, 216, 0.12);
+}
+
+.login-card input::placeholder {
+    color: #a0a7b6;
+}
+
+/* 일반 로그인 버튼 */
+#login-form .login-button,
+#signup-form .login-button {
+    width: 100%;
+    border: none;
+    background: #5268d8;
+    color: white;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#login-form .login-button:hover,
+#signup-form .login-button:hover {
+    background: #4055c2;
+}
+
+/* 회원가입 전환 영역 */
+.signup-link {
+    margin-top: 22px;
+    font-size: 13px;
+    color: #81899a;
+}
+
+.signup-link button,
+#show-login {
+    margin-left: 5px;
+    border: none;
+    background: none;
+    color: #5268d8;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.signup-link button:hover,
+#show-login:hover {
+    text-decoration: underline;
+}
+
+/* 회원가입 폼의 로그인 돌아가기 버튼 */
+#show-login {
+    display: block;
+    margin: 15px auto 0;
+    font-size: 13px;
+}
+
+/* 성공 / 오류 메시지 */
+.form-message {
+    min-height: 18px;
+    margin: 8px 0 0 !important;
+    font-size: 12px !important;
+    line-height: 1.5;
+    color: #5268d8 !important;
+    text-align: center;
+}
+
+/* 소셜 로그인 구분 */
+.social-login {
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #edf0f6;
+}
+
+.social-login > p {
+    margin: 0 0 15px;
+    font-size: 12px;
+    color: #9299a8;
+}
+
+/* hidden 속성이 CSS에 의해 무시되지 않도록 */
+[hidden] {
+    display: none !important;
+}

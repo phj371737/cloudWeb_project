@@ -4,9 +4,11 @@ require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
 const { pool, testConnection } = require('./config/database');
+const { requireAdmin } = require('./middleware/auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+const adminRoutes = require('./routes/admin');
 
 // JSON 데이터 처리
 app.use(express.json());
@@ -49,7 +51,10 @@ app.get('/api/db-check', async (req, res) => {
 
 // 로그인 라우터 연결
 const authRouter = require('./routes/auth');
+const portfolioRouter = require('./routes/portfolio');
 app.use('/auth', authRouter);
+app.use('/api/portfolio', portfolioRouter);
+app.use('/api/admin', adminRoutes);
 
 const companiesRouter = require('./routes/companies');
 app.use('/api/companies', companiesRouter);
@@ -64,6 +69,11 @@ app.get('/dashboard', (req, res) => {
     }
 
     res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
+});
+
+// 관리자 페이지
+app.get('/admin', requireAdmin, (req, res) => {
+    res.sendFile(__dirname + '/views/admin.html');
 });
 
 // 서버 실행

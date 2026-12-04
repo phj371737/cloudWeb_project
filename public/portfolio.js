@@ -93,9 +93,6 @@ introductionInput.addEventListener('input', () => {
     }
 });
 
-// 페이지가 열리면 기존 자기소개 불러오기
-loadProfile();
-
 const educationForm = document.getElementById('education-form');
 const educationList = document.getElementById('education-list');
 const educationSubmitButton = document.getElementById('add-education-btn');
@@ -1645,13 +1642,43 @@ function resetProjectForm() {
 }
 
 // 페이지가 열리면 정보 불러오기
-loadEducationDraft();
-loadEducations();
-loadCertificateDraft();
-loadCertificates();
-loadSkillDraft();
-loadSkills();
-loadActivityDraft();
-loadActivities();
-loadProjectDraft();
-loadProjects();
+async function initializePortfolio() {
+    try {
+        // 먼저 포트폴리오 계정 확인 및 생성
+        const accountResponse = await fetch('/api/portfolio/account');
+        const accountData = await accountResponse.json();
+
+        if (!accountResponse.ok || !accountData.success) {
+            console.error('포트폴리오 계정 확인 실패:', accountData.message);
+            alert(accountData.message || '포트폴리오 계정을 확인하지 못했습니다.');
+            return;
+        }
+
+        console.log('포트폴리오 계정 확인 완료:', accountData.accountId);
+
+        // 계정 확인이 끝난 뒤 자기소개 불러오기
+        await loadProfile();
+
+        // 계정 확인이 끝난 뒤 기존 정보 불러오기
+        loadEducationDraft();
+        loadEducations();
+
+        loadCertificateDraft();
+        loadCertificates();
+
+        loadSkillDraft();
+        loadSkills();
+
+        loadActivityDraft();
+        loadActivities();
+
+        loadProjectDraft();
+        loadProjects();
+
+    } catch (error) {
+        console.error('포트폴리오 초기화 오류:', error);
+        alert('포트폴리오 정보를 불러오는 중 오류가 발생했습니다.');
+    }
+}
+
+initializePortfolio();

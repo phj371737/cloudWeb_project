@@ -62,13 +62,31 @@ app.use('/api/companies', companiesRouter);
 const geocodingRouter = require('./routes/geocoding');
 app.use('/api/geocode', geocodingRouter);
 
-// 로그인한 사용자만 대시보드 접근 가능
+// 기존 대시보드
 app.get('/dashboard', (req, res) => {
     if (!req.session.user) {
         return res.redirect('/');
     }
 
     res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
+});
+
+// 새 포트폴리오 화면
+app.get('/portfolio', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(path.join(__dirname, 'views', 'portfolio.html'));
+});
+
+// 포트폴리오 미리보기 화면
+app.get('/portfolio/preview', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(path.join(__dirname, 'views', 'portfolio-preview.html'));
 });
 
 // 관리자 페이지

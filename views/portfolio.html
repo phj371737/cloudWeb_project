@@ -1,0 +1,336 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 포트폴리오</title>
+    <link rel="stylesheet" href="/portfolio.css">
+</head>
+<body>
+<header class="portfolio-header">
+    <a href="/dashboard" class="logo">MY PORTFOLIO</a>
+    <nav>
+        <a href="/portfolio/preview" class="preview-link">
+            내 포트폴리오 미리보기
+        </a>
+        <a href="/dashboard">대시보드</a>
+    </nav>
+</header>
+
+
+    <main class="portfolio-container">
+        <section class="portfolio-intro">
+            <h1>나의 포트폴리오</h1>
+            <p>
+                나의 경험과 역량을 정리하고,
+                나만의 포트폴리오를 만들어 보세요.
+            </p>
+        </section>
+
+        <section class="profile-section">
+            <h2>자기소개</h2>
+            <p class="section-description">
+                나를 소개하는 글을 자유롭게 작성해 주세요.
+            </p>
+
+            <textarea
+                id="introduction"
+                placeholder="나의 관심 분야, 경험, 목표 등을 소개해 주세요."
+                maxlength="5000"
+            ></textarea>
+
+            <div class="profile-actions">
+                <span id="save-message"></span>
+                <button id="save-profile-btn" type="button">
+                    자기소개 저장
+                </button>
+            </div>
+        </section>
+
+        <section class="profile-section education-section">
+            <h2>학력</h2>
+            <p class="section-description">
+                나의 학력과 전공 정보를 등록해 주세요.
+            </p>
+
+            <form id="education-form">
+                <label for="school-name">학교명 *</label>
+                <input
+                    type="text"
+                    id="school-name"
+                    placeholder="예: OO대학교"
+                    required
+                >
+
+                <label for="major">전공</label>
+                <input
+                    type="text"
+                    id="major"
+                    placeholder="예: 컴퓨터소프트웨어공학과"
+                >
+
+                <label for="degree">학위 또는 과정</label>
+                <input
+                    type="text"
+                    id="degree"
+                    placeholder="예: 학사 과정"
+                >
+
+                <div class="education-date-fields">
+                    <div>
+                        <label for="education-start">입학일</label>
+                        <input type="date" id="education-start">
+                    </div>
+
+                    <div>
+                        <label for="education-end">졸업일 또는 예정일</label>
+                        <input type="date" id="education-end">
+                    </div>
+                </div>
+
+                <label for="education-description">상세 내용</label>
+                <textarea
+                    id="education-description"
+                    placeholder="학업 내용이나 관련 경험을 작성해 주세요."
+                    maxlength="3000"
+                ></textarea>
+
+                <button type="submit" id="add-education-btn">
+                    학력 등록
+                </button>
+            </form>
+
+            <div id="education-list">
+                <p>등록된 학력 정보가 없습니다.</p>
+            </div>
+        </section>
+
+        <section class="profile-section certificate-section">
+            <h2>자격증</h2>
+            <p class="section-description">
+                취득한 자격증과 관련 정보를 등록해 주세요.
+            </p>
+
+            <form id="certificate-form">
+                <label for="certificate-name">자격증명 *</label>
+                <input
+                    type="text"
+                    id="certificate-name"
+                    placeholder="예: 정보처리기사"
+                    required
+                >
+
+                <label for="certificate-organization">발급기관</label>
+                <input
+                    type="text"
+                    id="certificate-organization"
+                    placeholder="예: 한국산업인력공단"
+                >
+
+                <label for="certificate-date">취득일</label>
+                <input
+                    type="date"
+                    id="certificate-date"
+                >
+
+                <label for="certificate-number">자격증 번호</label>
+                <input
+                    type="text"
+                    id="certificate-number"
+                    placeholder="자격증 번호를 입력해 주세요."
+                >
+
+                <label for="certificate-description">상세 내용</label>
+                <textarea
+                    id="certificate-description"
+                    placeholder="자격증 관련 설명이나 취득 과정 등을 작성해 주세요."
+                    maxlength="3000"
+                ></textarea>
+
+                <button type="submit" id="add-certificate-btn">
+                    자격증 등록
+                </button>
+            </form>
+
+            <div id="certificate-list">
+                <p>등록된 자격증 정보가 없습니다.</p>
+            </div>
+        </section>
+
+
+        <section class="profile-section skill-section">
+            <h2>기술·역량</h2>
+            <p class="section-description">
+                내가 가진 기술과 역량을 자유롭게 등록해 주세요.
+            </p>
+
+            <form id="skill-form">
+                <label for="skill-name">기술 또는 역량명 *</label>
+                <input
+                    type="text"
+                    id="skill-name"
+                    placeholder="예: Java, 문서 작성, 외국어"
+                    required
+                >
+
+                <label for="skill-proficiency">숙련도</label>
+                <select id="skill-proficiency">
+                    <option value="">선택하지 않음</option>
+                    <option value="초급">초급</option>
+                    <option value="중급">중급</option>
+                    <option value="고급">고급</option>
+                </select>
+
+                <label for="skill-description">상세 설명</label>
+                <textarea
+                    id="skill-description"
+                    placeholder="해당 기술이나 역량을 활용한 경험을 작성해 주세요."
+                    maxlength="3000"
+                ></textarea>
+
+                <button type="submit" id="add-skill-btn">
+                    기술·역량 등록
+                </button>
+            </form>
+
+            <div id="skill-list">
+                <p>등록된 기술·역량 정보가 없습니다.</p>
+            </div>
+        </section>
+
+        <section class="profile-section activity-section">
+            <h2>활동 및 경험</h2>
+            <p class="section-description">
+                동아리, 봉사, 교육, 수상, 연구 등 다양한 활동을 등록해 주세요.
+            </p>
+
+            <form id="activity-form">
+                <label for="activity-type">활동 유형</label>
+                <input
+                    type="text"
+                    id="activity-type"
+                    placeholder="예: 동아리, 봉사, 교육, 수상"
+                >
+
+                <label for="activity-name">활동명 *</label>
+                <input
+                    type="text"
+                    id="activity-name"
+                    placeholder="예: 교내 프로그래밍 동아리"
+                    required
+                >
+
+                <label for="activity-organization">기관 또는 소속</label>
+                <input
+                    type="text"
+                    id="activity-organization"
+                    placeholder="예: OO대학교"
+                >
+
+                <div class="education-date-fields">
+                    <div>
+                        <label for="activity-start">시작일</label>
+                        <input type="date" id="activity-start">
+                    </div>
+
+                    <div>
+                        <label for="activity-end">종료일</label>
+                        <input type="date" id="activity-end">
+                    </div>
+                </div>
+
+                <label for="activity-description">상세 내용</label>
+                <textarea
+                    id="activity-description"
+                    placeholder="활동 내용이나 역할, 배운 점 등을 작성해 주세요."
+                    maxlength="3000"
+                ></textarea>
+
+                <button type="submit" id="add-activity-btn">
+                    활동 등록
+                </button>
+            </form>
+
+            <div id="activity-list">
+                <p>등록된 활동 정보가 없습니다.</p>
+            </div>
+        </section>
+
+
+        <section class="profile-section project-section">
+            <h2>프로젝트</h2>
+            <p class="section-description">
+                참여한 프로젝트와 주요 성과를 등록해 주세요.
+            </p>
+
+            <form id="project-form">
+                <label for="project-name">프로젝트명 *</label>
+                <input
+                    type="text"
+                    id="project-name"
+                    placeholder="예: 나만의 포트폴리오 사이트"
+                    required
+                >
+
+                <label for="project-type">프로젝트 유형</label>
+                <input
+                    type="text"
+                    id="project-type"
+                    placeholder="예: 팀 프로젝트, 개인 프로젝트, 연구"
+                >
+
+                <div class="education-date-fields">
+                    <div>
+                        <label for="project-start">시작일</label>
+                        <input type="date" id="project-start">
+                    </div>
+
+                    <div>
+                        <label for="project-end">종료일</label>
+                        <input type="date" id="project-end">
+                    </div>
+                </div>
+
+                <label for="project-role">참여 역할</label>
+                <input
+                    type="text"
+                    id="project-role"
+                    placeholder="예: 기획, 개발, 디자인"
+                >
+
+                <label for="project-description">프로젝트 설명</label>
+                <textarea
+                    id="project-description"
+                    placeholder="프로젝트의 목적과 주요 내용을 작성해 주세요."
+                    maxlength="5000"
+                ></textarea>
+
+                <label for="project-achievements">주요 성과</label>
+                <textarea
+                    id="project-achievements"
+                    placeholder="프로젝트를 통해 달성한 결과나 배운 점을 작성해 주세요."
+                    maxlength="5000"
+                ></textarea>
+
+                <label for="project-url">외부 링크</label>
+                <input
+                    type="url"
+                    id="project-url"
+                    placeholder="https://github.com/..."
+                >
+
+                <button type="submit" id="add-project-btn">
+                    프로젝트 등록
+                </button>
+            </form>
+
+            <div id="project-list">
+                <p>등록된 프로젝트 정보가 없습니다.</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="/portfolio.js"></script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 포트폴리오</title>
+    <link rel="stylesheet" href="/portfolio-preview.css">
+</head>
+<body>
+    <header class="preview-header">
+        <a href="/portfolio" class="back-button">← 작성 화면으로</a>
+        <span>MY PORTFOLIO</span>
+    </header>
+
+    <main class="preview-container">
+        <section class="profile-card">
+            <div class="profile-avatar" role="img" aria-label="기본 프로필 아바타"></div>
+            <h1 id="preview-name">나의 포트폴리오</h1>
+            <p class="profile-subtitle">나의 경험과 성장을 소개합니다.</p>
+            <p id="preview-introduction" class="introduction">
+                자기소개가 아직 작성되지 않았습니다.
+            </p>
+        </section>
+
+        
+        <section class="completion-card">
+            <div class="completion-heading">
+                <div>
+                    <h2>포트폴리오 완성도</h2>
+                    <p>작성한 항목을 기준으로 확인해 보세요.</p>
+                </div>
+
+                <strong id="completion-percent">계산 중...</strong>
+            </div>
+
+            <div
+                class="progress-track"
+                role="progressbar"
+                aria-label="포트폴리오 완성도"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="0"
+                id="completion-progress"
+            >
+                <div id="completion-bar" class="progress-bar"></div>
+            </div>
+
+            <p id="completion-count" class="completion-count">
+                작성 항목을 확인하고 있어요.
+            </p>
+
+            <div class="completion-guide">
+                <h3 id="completion-guide-title">확인 중인 항목</h3>
+                <ul id="completion-missing-list">
+                    <li>잠시만 기다려 주세요.</li>
+                </ul>
+            </div>
+
+            <a href="/portfolio" class="edit-portfolio-button">
+                포트폴리오 작성하러 가기
+            </a>
+        </section>
+
+        <div class="portfolio-sections">
+            <section class="portfolio-section">
+                <h2>🎓 학력</h2>
+                <div id="preview-educations" class="section-content">
+                    <p class="empty-message">등록된 학력 정보가 없습니다.</p>
+                </div>
+            </section>
+
+            <section class="portfolio-section">
+                <h2>📜 자격증</h2>
+                <div id="preview-certificates" class="section-content">
+                    <p class="empty-message">등록된 자격증이 없습니다.</p>
+                </div>
+            </section>
+
+            <section class="portfolio-section">
+                <h2>💡 보유 기술</h2>
+                <div id="preview-skills" class="section-content">
+                    <p class="empty-message">등록된 기술이 없습니다.</p>
+                </div>
+            </section>
+
+            <section class="portfolio-section">
+                <h2>🌱 활동 및 경험</h2>
+                <div id="preview-activities" class="section-content">
+                    <p class="empty-message">등록된 활동이 없습니다.</p>
+                </div>
+            </section>
+
+            <section class="portfolio-section">
+                <h2>🚀 프로젝트</h2>
+                <div id="preview-projects" class="section-content">
+                    <p class="empty-message">등록된 프로젝트가 없습니다.</p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="preview-footer">
+        <p>MY PORTFOLIO</p>
+    </footer>
+        <script src="/portfolio-preview.js"></script>
+</body>
+</html>
+</body>
+</html>

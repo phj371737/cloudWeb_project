@@ -1,0 +1,560 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans KR", "Malgun Gothic", sans-serif;
+    background: #f5f7fb;
+    color: #263247;
+}
+
+.portfolio-header {
+    height: 70px;
+    padding: 0 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e8edf5;
+}
+
+.portfolio-header .logo {
+    color: #344b80;
+    font-size: 20px;
+    font-weight: 800;
+    text-decoration: none;
+    letter-spacing: 1px;
+}
+
+.portfolio-header nav a {
+    color: #64718a;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.portfolio-header nav a:hover {
+    color: #344b80;
+}
+
+.portfolio-container {
+    width: 90%;
+    max-width: 1000px;
+    margin: 50px auto;
+}
+
+.portfolio-intro {
+    margin-bottom: 35px;
+}
+
+.portfolio-intro h1 {
+    margin-bottom: 12px;
+    font-size: 30px;
+    color: #263b65;
+}
+
+.portfolio-intro p {
+    color: #7b879b;
+    line-height: 1.7;
+}
+
+.profile-section {
+    padding: 35px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 8px 25px rgba(45, 65, 100, 0.04);
+}
+
+.profile-section h2 {
+    margin: 0 0 10px;
+    font-size: 22px;
+    color: #344b80;
+}
+
+.section-description {
+    margin-bottom: 22px;
+    color: #8792a5;
+    font-size: 14px;
+}
+
+#introduction {
+    display: block;
+    width: 100%;
+    min-height: 250px;
+    padding: 18px;
+    border: 1px solid #dce3ef;
+    border-radius: 10px;
+    background: #fbfcfe;
+    color: #263247;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1.8;
+    resize: vertical;
+    outline: none;
+}
+
+#introduction:focus {
+    border-color: #8299c8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(130, 153, 200, 0.12);
+}
+
+#introduction::placeholder {
+    color: #aab4c4;
+}
+
+.profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#save-message {
+    font-size: 14px;
+    color: #5c8a72;
+}
+
+#save-profile-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #435d91;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#save-profile-btn:hover {
+    background: #344b80;
+    transform: translateY(-1px);
+}
+
+#save-profile-btn:disabled {
+    background: #aab5c8;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@media (max-width: 600px) {
+    .portfolio-header {
+        padding: 0 5%;
+    }
+
+    .portfolio-container {
+        width: 92%;
+        margin: 30px auto;
+    }
+
+    .portfolio-intro h1 {
+        font-size: 25px;
+    }
+
+    .profile-section {
+        padding: 22px;
+    }
+
+    #introduction {
+        min-height: 220px;
+    }
+
+    .profile-actions {
+        flex-wrap: wrap;
+    }
+}
+
+/* 포트폴리오 미리보기 링크 */
+.preview-link {
+    display: inline-block;
+    padding: 9px 16px;
+    border-radius: 8px;
+    background: #4778d8;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: background 0.2s ease;
+}
+
+.preview-link:hover {
+    background: #345fb5;
+}
+
+
+/* ========================================
+   포트폴리오 작성 폼 공통 디자인
+======================================== */
+
+#education-form,
+#certificate-form,
+#skill-form,
+#activity-form,
+#project-form {
+    margin-bottom: 28px;
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(45, 65, 100, 0.04);
+}
+
+/* 입력창 공통 */
+#education-form input,
+#education-form select,
+#education-form textarea,
+#certificate-form input,
+#certificate-form select,
+#certificate-form textarea,
+#skill-form input,
+#skill-form select,
+#skill-form textarea,
+#activity-form input,
+#activity-form select,
+#activity-form textarea,
+#project-form input,
+#project-form select,
+#project-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    margin-top: 7px;
+    border: 1px solid #dce3ef;
+    border-radius: 9px;
+    background: #fbfcfe;
+    color: #263247;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* 입력창에 포커스가 갔을 때 */
+#education-form input:focus,
+#education-form select:focus,
+#education-form textarea:focus,
+#certificate-form input:focus,
+#certificate-form select:focus,
+#certificate-form textarea:focus,
+#skill-form input:focus,
+#skill-form select:focus,
+#skill-form textarea:focus,
+#activity-form input:focus,
+#activity-form select:focus,
+#activity-form textarea:focus,
+#project-form input:focus,
+#project-form select:focus,
+#project-form textarea:focus {
+    outline: none;
+    border-color: #8299c8;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(130, 153, 200, 0.12);
+}
+
+/* 입력창 안내 문구 */
+#education-form input::placeholder,
+#education-form textarea::placeholder,
+#certificate-form input::placeholder,
+#certificate-form textarea::placeholder,
+#skill-form input::placeholder,
+#skill-form textarea::placeholder,
+#activity-form input::placeholder,
+#activity-form textarea::placeholder,
+#project-form input::placeholder,
+#project-form textarea::placeholder {
+    color: #aab4c4;
+}
+
+/* 여러 줄 입력창 */
+#education-form textarea,
+#certificate-form textarea,
+#skill-form textarea,
+#activity-form textarea,
+#project-form textarea {
+    min-height: 110px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+/* ========================================
+   등록된 항목 카드 디자인
+======================================== */
+
+.education-card {
+    margin-bottom: 16px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e5eaf3;
+    border-radius: 13px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.education-card:hover {
+    border-color: #d3def2;
+    box-shadow: 0 5px 16px rgba(45, 65, 100, 0.05);
+}
+
+.education-card h3 {
+    margin: 0 0 14px;
+    color: #344b80;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.education-card p {
+    margin: 8px 0;
+    color: #68778e;
+    font-size: 14px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* ========================================
+   등록 / 수정 / 삭제 버튼
+======================================== */
+
+#add-education-btn,
+#add-certificate-btn,
+#add-skill-btn,
+#add-activity-btn,
+#add-project-btn,
+.education-card button {
+    padding: 10px 17px;
+    margin: 8px 6px 0 0;
+    border: none;
+    border-radius: 8px;
+    background: #435d91;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+}
+
+#add-education-btn:hover,
+#add-certificate-btn:hover,
+#add-skill-btn:hover,
+#add-activity-btn:hover,
+#add-project-btn:hover,
+.education-card button:hover {
+    background: #344b80;
+    transform: translateY(-1px);
+}
+
+.education-card .delete-education-btn,
+.education-card .delete-certificate-btn,
+.education-card .delete-skill-btn,
+.education-card .delete-activity-btn,
+.education-card .delete-project-btn {
+    background: #f1f3f8;
+    color: #68778e;
+}
+
+.education-card .delete-education-btn:hover,
+.education-card .delete-certificate-btn:hover,
+.education-card .delete-skill-btn:hover,
+.education-card .delete-activity-btn:hover,
+.education-card .delete-project-btn:hover {
+    background: #feecec;
+    color: #c44c4c;
+}
+
+/* ========================================
+   모바일 화면
+======================================== */
+
+@media (max-width: 600px) {
+    #education-form,
+    #certificate-form,
+    #skill-form,
+    #activity-form,
+    #project-form {
+        padding: 20px;
+    }
+
+    .education-card {
+        padding: 18px;
+    }
+
+    .education-card h3 {
+        font-size: 16px;
+    }
+
+    .education-card button {
+        padding: 9px 13px;
+    }
+}
+
+/* ========================================
+   섹션 간 간격과 제목 강조
+======================================== */
+
+.portfolio-container > .profile-section {
+    margin-top: 28px;
+}
+
+.profile-section h2 {
+    position: relative;
+    padding-left: 14px;
+    line-height: 1.5;
+}
+
+.profile-section h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 5px;
+    bottom: 5px;
+    width: 4px;
+    border-radius: 5px;
+    background: #6f86c5;
+}
+
+/* 섹션 설명 */
+.section-description {
+    line-height: 1.7;
+}
+
+/* ========================================
+   입력 항목 이름
+======================================== */
+
+#education-form label,
+#certificate-form label,
+#skill-form label,
+#activity-form label,
+#project-form label {
+    display: block;
+    margin-top: 18px;
+    color: #445574;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#education-form label:first-child,
+#certificate-form label:first-child,
+#skill-form label:first-child,
+#activity-form label:first-child,
+#project-form label:first-child {
+    margin-top: 0;
+}
+
+/* ========================================
+   등록된 정보가 없을 때 안내
+======================================== */
+
+#education-list > p,
+#certificate-list > p,
+#skill-list > p,
+#activity-list > p,
+#project-list > p {
+    padding: 22px;
+    margin: 18px 0 0;
+    border: 1px dashed #dce3ef;
+    border-radius: 12px;
+    background: #fbfcfe;
+    color: #8b97aa;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* ========================================
+   작성 페이지 미리보기 버튼 정돈
+======================================== */
+
+.preview-link {
+    box-shadow: 0 3px 10px rgba(71, 120, 216, 0.15);
+}
+
+.preview-link:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 5px 14px rgba(71, 120, 216, 0.2);
+}
+
+
+/* ========================================
+   버튼 인터랙션 마무리
+======================================== */
+
+.profile-section button,
+#save-profile-btn {
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profile-section button:active,
+#save-profile-btn:active {
+    transform: translateY(0);
+}
+
+/* 키보드로 버튼을 선택했을 때 */
+.profile-section button:focus-visible,
+#save-profile-btn:focus-visible,
+.preview-link:focus-visible {
+    outline: 3px solid rgba(71, 120, 216, 0.35);
+    outline-offset: 3px;
+}
+
+/* ========================================
+   입력창 선택 상태
+======================================== */
+
+.profile-section input:focus-visible,
+.profile-section select:focus-visible,
+.profile-section textarea:focus-visible {
+    outline: none;
+    border-color: #8299c8;
+    box-shadow: 0 0 0 3px rgba(130, 153, 200, 0.14);
+}
+
+/* ========================================
+   등록된 항목 목록 간격
+======================================== */
+
+#education-list,
+#certificate-list,
+#skill-list,
+#activity-list,
+#project-list {
+    margin-top: 20px;
+}
+
+/* 카드 안의 정보가 길어도 자연스럽게 줄바꿈 */
+.education-card p {
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+/* ========================================
+   작성 폼 제출 버튼
+======================================== */
+
+#education-form button[type="submit"],
+#certificate-form button[type="submit"],
+#skill-form button[type="submit"],
+#activity-form button[type="submit"],
+#project-form button[type="submit"] {
+    margin-top: 22px;
+    min-width: 120px;
+}
+
+/* ========================================
+   작은 화면에서 버튼이 너무 붙지 않도록
+======================================== */
+
+@media (max-width: 600px) {
+    .profile-actions {
+        gap: 10px;
+    }
+
+    .profile-section button {
+        min-height: 40px;
+    }
+}

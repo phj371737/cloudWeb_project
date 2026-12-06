@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ai-recommend.css">
     <title>AI 경험 추천 | 나만의 포트폴리오</title>
 
     <link rel="stylesheet" href="/style.css">
@@ -347,6 +349,80 @@
                 font-size: 13px;
             }
         }
+
+
+/* =========================
+   공통 디자인 기준 적용
+========================= */
+
+body {
+    background: #f7f8fc;
+    color: #25283b;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.ai-page {
+    max-width: 1050px;
+    color: #25283b;
+}
+
+.ai-back {
+    color: #666a7a;
+}
+
+.ai-back:hover {
+    color: #5b61d6;
+}
+
+.ai-header h1 {
+    color: #25283b;
+}
+
+.ai-header p {
+    color: #777b8c;
+}
+
+/* 입력 및 경험 카드 */
+.ai-form,
+.experience-section {
+    border-color: #ececf3;
+    box-shadow: 0 5px 22px rgba(40, 45, 90, 0.045);
+}
+
+/* 페이지 내 주요 제목 */
+.ai-form h2,
+.experience-section h2 {
+    color: #25283b;
+}
+
+/* 선택된 경험 */
+.experience-card:has(.experience-checkbox:checked) {
+    border-color: #6469dc;
+    background: #f5f5ff;
+}
+
+.experience-card input {
+    accent-color: #5b61d6;
+}
+
+/* 주요 버튼 */
+.ai-submit {
+    background: #6469dc;
+    box-shadow: 0 5px 14px rgba(91, 97, 214, 0.18);
+}
+
+.ai-submit:hover:not(:disabled) {
+    background: #5b61d6;
+}
+
+/* 안내 영역 */
+.form-help,
+.ai-notice {
+    border-color: #e5e7fa;
+    background: #f5f6ff;
+}
+
+/* 모바일에서도 기존 반응형 스타일 유지 */
     </style>
 </head>
 
@@ -359,7 +435,11 @@
         </a>
 
         <header class="ai-header">
-            <h1>🤖 AI 경험 추천</h1>
+<span class="page-eyebrow">
+        AI EXPERIENCE RECOMMENDATION
+    </span>
+
+            <h1>AI 경험 추천</h1>
             <p>
                 목표 기업과 직무, 자기소개서 문항을 입력하고
                 나의 포트폴리오 경험을 활용해 자기소개서 작성을 준비해 보세요.

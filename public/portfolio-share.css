@@ -197,3 +197,127 @@ footer {
         width: 100%;
     }
 }
+
+/* =========================
+   포트폴리오 공유 페이지 디자인 통일
+   기존 기능 및 요소는 유지
+========================= */
+
+body {
+    background: #f7f8fc;
+    color: #30364d;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+/* 상단 헤더 */
+.share-header {
+    background: #ffffff;
+    border-bottom: 1px solid #ececf3;
+}
+
+.logo {
+    color: #5b61d6;
+    font-family: "Pretendard", "Noto Sans KR", sans-serif;
+    letter-spacing: -0.3px;
+}
+
+.back-button {
+    color: #777b8c;
+    transition: color 0.2s ease;
+}
+
+.back-button:hover {
+    color: #5b61d6;
+}
+
+/* 페이지 안내 라벨 */
+.eyebrow {
+    color: #7774ca;
+    letter-spacing: 2px;
+}
+
+/* 페이지 제목 */
+.share-intro h1 {
+    color: #25283b;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.share-intro p {
+    color: #777b8c;
+}
+
+/* 공유 카드와 안내 카드 */
+.share-card,
+.share-guide {
+    border: 1px solid #ececf3;
+    box-shadow: 0 5px 22px rgba(40, 45, 90, 0.045);
+}
+
+/* 카드 제목 */
+.share-card h2,
+.share-guide h2 {
+    color: #30364d;
+    font-weight: 700;
+}
+
+/* 공유 상태 안내 */
+.status-text {
+    color: #777b8c;
+}
+
+/* 공유 링크 입력창 */
+.link-row input {
+    border-color: #e0e3f0;
+    background: #f8f9fd;
+    color: #555d78;
+    font-family: inherit;
+}
+
+.link-row input:focus {
+    outline: none;
+    border-color: #8b8de0;
+    box-shadow: 0 0 0 3px rgba(107, 111, 220, 0.10);
+}
+
+/* 기본 버튼 - 기존 버튼 동작은 그대로 */
+button {
+    background: #6268d9;
+    font-family: inherit;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+    background: #5057c5;
+}
+
+/* 공유 해제 버튼은 위험 동작임을 구분 */
+.revoke-button {
+    background: #e4777b;
+}
+
+.revoke-button:hover:not(:disabled) {
+    background: #cf5d64;
+}
+
+/* 안내 메시지 */
+.message {
+    color: #6268d9;
+}
+
+/* 공유 방법 안내 */
+.share-guide ul {
+    color: #777b8c;
+}
+
+/* 하단 문구 */
+footer {
+    color: #969bad;
+}
+
+/* 작은 화면 */
+@media (max-width: 600px) {
+    .share-intro h1 {
+        font-size: 25px;
+    }
+}

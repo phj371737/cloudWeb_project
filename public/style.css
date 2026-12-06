@@ -345,3 +345,25 @@ footer {
 [hidden] {
     display: none !important;
 }
+
+/* 페이지 제목 위의 영문 소제목 */
+.page-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #4778d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* 페이지 제목 */
+.page-title {
+    color: #263247;
+}
+
+/* 페이지 설명 */
+.page-description {
+    color: #8491a7;
+    line-height: 1.8;
+}

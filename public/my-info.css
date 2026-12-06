@@ -138,3 +138,85 @@
         text-align: left;
     }
 }
+
+
+/* =========================
+   공통 페이지 디자인 통일
+========================= */
+
+body {
+    background: #f7f8fc;
+    color: #25283b;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+.my-info-page {
+    max-width: 1050px;
+    color: #25283b;
+}
+
+/* 대시보드와 같은 영문 안내 라벨 */
+.my-info-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #7774ca;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* 페이지 제목 */
+.my-info-header h1 {
+    margin: 0 0 14px;
+    color: #25283b;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.my-info-header p {
+    color: #777b8c;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 돌아가기 링크 */
+.back-link {
+    color: #5b61d6;
+}
+
+.back-link:hover {
+    color: #4055c2;
+}
+
+/* 정보 카드 */
+.my-info-card {
+    border: 1px solid #ececf3;
+    box-shadow: 0 5px 22px rgba(40, 45, 90, 0.045);
+}
+
+/* 카드 안의 글자 */
+.my-info-profile h2 {
+    color: #30364d;
+}
+
+.my-info-profile p,
+.my-info-item span,
+.my-info-message {
+    color: #777b8c;
+}
+
+.my-info-item strong {
+    color: #30364d;
+}
+
+/* 모바일 제목 크기 */
+@media (max-width: 600px) {
+    .my-info-header h1 {
+        font-size: 25px;
+    }
+
+    .my-info-header p {
+        font-size: 14px;
+    }
+}

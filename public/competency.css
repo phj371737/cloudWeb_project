@@ -253,3 +253,86 @@
         font-size: 15px;
     }
 }
+
+/* =========================
+   역량 분석 페이지 디자인 통일
+   기존 기능 및 그래프 스타일 유지
+========================= */
+
+body {
+    background: #f7f8fc;
+    color: #25283b;
+    font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif;
+}
+
+/* 페이지 전체 글자색 */
+.competency-page {
+    color: #30364d;
+}
+
+/* 영문 안내 라벨 */
+.competency-eyebrow {
+    color: #7774ca;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* 페이지 제목 */
+.competency-header h1 {
+    color: #25283b;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+/* 제목 아래 설명 */
+.competency-header p {
+    color: #777b8c;
+    line-height: 1.8;
+}
+
+/* 분석 결과 카드 */
+.competency-card,
+.competency-section,
+.competency-detail,
+.competency-summary {
+    border-color: #ececf3;
+    box-shadow: 0 5px 22px rgba(40, 45, 90, 0.045);
+}
+
+/* 카드 제목 */
+.competency-card h2,
+.competency-section h2,
+.competency-detail h2,
+.competency-summary h2 {
+    color: #30364d;
+}
+
+/* 카드 내부 설명 */
+.competency-card p,
+.competency-section p,
+.competency-detail p {
+    color: #777b8c;
+}
+
+/* 분석 관련 강조 색상 */
+.competency-page strong {
+    color: #5b61d6;
+}
+
+/* 버튼이 있는 경우 색상 통일 */
+.competency-page button {
+    font-family: inherit;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+/* 모바일 제목 크기 */
+@media (max-width: 600px) {
+    .competency-header h1 {
+        font-size: 25px;
+    }
+
+    .competency-header p {
+        font-size: 14px;
+    }
+}

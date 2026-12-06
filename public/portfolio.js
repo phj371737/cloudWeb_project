@@ -187,9 +187,10 @@ async function loadEducations() {
         educationList.replaceChildren();
 
         if (data.educations.length === 0) {
-            educationList.textContent = '등록된 학력 정보가 없습니다.';
-            return;
-        }
+    educationList.innerHTML =
+        '<p>등록된 학력 정보가 없습니다.</p>';
+    return;
+}
 
         data.educations.forEach(education => {
             const card = document.createElement('div');

@@ -64,7 +64,9 @@ const geocodingRouter = require('./routes/geocoding');
 app.use('/api/geocode', geocodingRouter);
 
 const aiRouter = require('./routes/ai');
+const competencyRouter = require('./routes/competency');
 app.use('/api/ai', aiRouter);
+app.use('/api/competency', competencyRouter);
 
 // 기존 대시보드
 app.get('/dashboard', (req, res) => {
@@ -82,6 +84,14 @@ app.get('/ai-recommend', (req, res) => {
     }
 
     res.sendFile(path.join(__dirname, 'views', 'ai-recommend.html'));
+});
+
+app.get('/competency', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(path.join(__dirname, 'views', 'competency.html'));
 });
 
 // 새 포트폴리오 화면

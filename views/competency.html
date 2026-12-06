@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>역량 분석 | 나만의 포트폴리오</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/competency.css">
+</head>
+
+<body>
+
+    <main class="competency-page">
+
+        <!-- 대시보드 이동 -->
+        <a href="/dashboard" class="competency-back">
+            ← 대시보드로 돌아가기
+        </a>
+
+        <!-- 페이지 제목 -->
+        <header class="competency-header">
+            <span class="competency-eyebrow">
+                PORTFOLIO ANALYSIS
+            </span>
+
+            <h1>📊 역량 분석</h1>
+
+            <p>
+                나의 포트폴리오에 기록된 경험을 바탕으로
+                6가지 역량의 근거를 확인해 보세요.
+            </p>
+        </header>
+
+        <!-- 분석 안내 -->
+        <section class="competency-notice">
+            <strong>분석 안내</strong>
+
+            <p>
+                이 분석은 포트폴리오에 기록된 경험을 바탕으로
+                역량 관련 근거를 시각화한 결과입니다.
+                실제 능력이나 성취도를 절대적으로 평가하는 점수는 아닙니다.
+            </p>
+        </section>
+
+        <!-- 분석 영역 -->
+        <section class="competency-chart-section">
+
+            <div class="competency-section-heading">
+                <h2>나의 역량 현황</h2>
+
+                <p>
+                    기록된 경험에서 확인된 역량 관련 근거를 보여줍니다.
+                </p>
+            </div>
+
+            <!-- 그래프가 표시될 영역 -->
+            <div class="competency-chart-container">
+
+                <div id="competency-loading">
+                    역량 분석을 준비하고 있습니다...
+                </div>
+
+                <canvas
+                    id="competency-chart"
+                    aria-label="6개 역량 분석 레이더 차트"
+                ></canvas>
+
+            </div>
+
+            <!-- 분석 상태 -->
+            <p id="competency-status" class="competency-status">
+                분석 결과를 불러오면 이곳에 안내가 표시됩니다.
+            </p>
+
+        </section>
+
+        <!-- 역량별 상세 분석 -->
+        <section class="competency-detail-section">
+
+            <div class="competency-section-heading">
+                <h2>역량별 분석 근거</h2>
+
+                <p>
+                    각 역량과 연결된 포트폴리오 기록을 확인해 보세요.
+                </p>
+            </div>
+
+            <div id="competency-detail-list">
+
+                <div class="competency-empty">
+                    아직 분석 결과가 없습니다.
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- 다시 분석하기 -->
+        <button
+            type="button"
+            id="competency-analyze-button"
+            class="competency-analyze-button"
+        >
+            역량 분석하기
+        </button>
+
+    </main>
+
+    <!-- 레이더 차트 라이브러리 -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<!-- 역량 분석 페이지 JavaScript -->
+<script src="/competency.js"></script>
+
+</body>
+</html>

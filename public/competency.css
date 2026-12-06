@@ -1,0 +1,255 @@
+
+* {
+    box-sizing: border-box;
+}
+
+.competency-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    padding: 45px 25px 80px;
+    color: #303044;
+}
+
+.competency-back {
+    display: inline-flex;
+    align-items: center;
+    margin-bottom: 28px;
+    color: #777;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.competency-back:hover {
+    color: #686ff0;
+}
+
+/* 페이지 제목 */
+
+.competency-header {
+    margin-bottom: 30px;
+}
+
+.competency-eyebrow {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: #7774ca;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.competency-header h1 {
+    margin: 0 0 14px;
+    color: #303044;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+}
+
+.competency-header p {
+    margin: 0;
+    color: #777;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* 분석 안내 */
+
+.competency-notice {
+    margin-bottom: 28px;
+    padding: 20px 23px;
+    border: 1px solid #e8e8ff;
+    border-radius: 13px;
+    background: #f7f7ff;
+    color: #686883;
+    line-height: 1.8;
+}
+
+.competency-notice strong {
+    display: block;
+    margin-bottom: 7px;
+    color: #5555a0;
+    font-size: 15px;
+}
+
+.competency-notice p {
+    margin: 0;
+    font-size: 13px;
+}
+
+/* 공통 섹션 */
+
+.competency-chart-section,
+.competency-detail-section {
+    margin-bottom: 25px;
+    padding: 32px;
+    border: 1px solid #eeeeF5;
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(50, 50, 90, 0.045);
+}
+
+.competency-section-heading {
+    margin-bottom: 24px;
+}
+
+.competency-section-heading h2 {
+    margin: 0 0 10px;
+    color: #303044;
+    font-size: 21px;
+    font-weight: 700;
+}
+
+.competency-section-heading p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* 그래프 영역 */
+
+.competency-chart-container {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    height: 430px;
+    margin: 0 auto;
+}
+
+#competency-chart {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+#competency-loading {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    color: #888;
+    font-size: 14px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+}
+
+.competency-status {
+    margin-top: 20px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #fafaff;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* 역량별 상세 */
+
+#competency-detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.competency-detail-card {
+    padding: 22px;
+    border: 1px solid #e7e7f0;
+    border-radius: 13px;
+    background: #fcfcff;
+}
+
+.competency-detail-card h3 {
+    margin: 0 0 12px;
+    color: #44445c;
+    font-size: 16px;
+}
+
+.competency-detail-card p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+.competency-empty {
+    grid-column: 1 / -1;
+    padding: 30px 20px;
+    border: 1px dashed #d8d8e8;
+    border-radius: 12px;
+    background: #fcfcff;
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+    text-align: center;
+}
+
+/* 분석 버튼 */
+
+.competency-analyze-button {
+    display: block;
+    width: 100%;
+    margin: 28px 0;
+    padding: 17px 20px;
+    border: none;
+    border-radius: 12px;
+    background: #7c83fd;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    box-shadow: 0 5px 14px rgba(124, 131, 253, 0.22);
+    transition: background 0.2s, box-shadow 0.2s,
+        transform 0.2s;
+}
+
+.competency-analyze-button:hover {
+    background: #686ff0;
+    box-shadow: 0 7px 18px rgba(124, 131, 253, 0.30);
+    transform: translateY(-1px);
+}
+
+.competency-analyze-button:disabled {
+    cursor: wait;
+    background: #a5a8d9;
+    box-shadow: none;
+    transform: none;
+}
+
+/* 반응형 */
+
+@media (max-width: 700px) {
+    .competency-page {
+        padding: 30px 18px 55px;
+    }
+
+    .competency-header h1 {
+        font-size: 25px;
+    }
+
+    .competency-chart-section,
+    .competency-detail-section {
+        padding: 23px 18px;
+        border-radius: 14px;
+    }
+
+    .competency-chart-container {
+        height: 350px;
+    }
+
+    #competency-detail-list {
+        grid-template-columns: 1fr;
+    }
+
+    .competency-section-heading h2 {
+        font-size: 19px;
+    }
+
+    .competency-analyze-button {
+        padding: 16px;
+        font-size: 15px;
+    }
+}

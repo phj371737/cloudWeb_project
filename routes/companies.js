@@ -3,12 +3,52 @@ const express = require('express');
 const router = express.Router();
 const { pool } = require('../config/database');
 
+// 로그인한 사용자의 포트폴리오 계정 ID 조회
+async function getPortfolioAccountId(req) {
+    const user = req.session.user;
+
+    if (!user) {
+        return null;
+    }
+
+    const [accounts] = await pool.query(
+        `SELECT id
+         FROM portfolio_accounts
+         WHERE provider = ?
+           AND provider_user_id = ?
+         LIMIT 1`,
+        [user.provider, user.providerId]
+    );
+
+    if (accounts.length === 0) {
+        return null;
+    }
+
+    return accounts[0].id;
+}
+
 // 기업 목록 조회
 router.get('/', async (req, res) => {
     try {
-        const [companies] = await pool.query(
-            'SELECT * FROM companies ORDER BY company_id ASC'
-        );
+        // 로그인한 사용자의 포트폴리오 계정 ID 확인
+const accountId = await getPortfolioAccountId(req);
+
+if (accountId === null) {
+    return res.status(401).json({
+        success: false,
+        message: '포트폴리오 계정을 찾을 수 없습니다.'
+    });
+}
+
+// 공통 예시 기업 + 현재 로그인한 사용자의 기업만 조회
+const [companies] = await pool.query(
+    `SELECT *
+     FROM companies
+     WHERE account_id IS NULL
+        OR account_id = ?
+     ORDER BY company_id ASC`,
+    [accountId]
+);
 
         res.json({
             success: true,
@@ -35,6 +75,16 @@ router.post('/', async (req, res) => {
                 message: '로그인이 필요합니다.'
             });
         }
+
+        // 로그인한 사용자의 포트폴리오 계정 ID 확인
+const accountId = await getPortfolioAccountId(req);
+
+if (accountId === null) {
+    return res.status(401).json({
+        success: false,
+        message: '포트폴리오 계정을 찾을 수 없습니다.'
+    });
+}
 
         const { company_name, address, website } = req.body;
 
@@ -136,18 +186,19 @@ router.post('/', async (req, res) => {
             result.roadAddress || result.jibunAddress || inputAddress;
 
         // RDS에 기업 정보 저장
-        const [insertResult] = await pool.query(
-            `INSERT INTO companies
-            (company_name, address, latitude, longitude, website)
-            VALUES (?, ?, ?, ?, ?)`,
-            [
-                name,
-                finalAddress,
-                latitude,
-                longitude,
-                companyWebsite
-            ]
-        );
+       const [insertResult] = await pool.query(
+    `INSERT INTO companies
+    (company_name, address, latitude, longitude, website, account_id)
+    VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+        name,
+        finalAddress,
+        latitude,
+        longitude,
+        companyWebsite,
+        accountId
+    ]
+);
 
         res.status(201).json({
             success: true,
@@ -158,7 +209,8 @@ router.post('/', async (req, res) => {
                 address: finalAddress,
                 latitude: latitude,
                 longitude: longitude,
-                website: companyWebsite
+                website: companyWebsite,
+                account_id: accountId
             }
         });
 
@@ -183,6 +235,15 @@ router.put('/:id', async (req, res) => {
                 message: '로그인이 필요합니다.'
             });
         }
+
+        const accountId = await getPortfolioAccountId(req);
+
+if (accountId === null) {
+    return res.status(401).json({
+        success: false,
+        message: '포트폴리오 계정을 찾을 수 없습니다.'
+    });
+}
 
         const companyId = Number(req.params.id);
 
@@ -243,16 +304,19 @@ router.put('/:id', async (req, res) => {
             }
         }
 
-        // 수정할 기업이 존재하는지 확인
-        const [existing] = await pool.query(
-            'SELECT company_id FROM companies WHERE company_id = ?',
-            [companyId]
-        );
+        // 수정할 기업이 현재 로그인한 사용자의 기업인지 확인
+const [existing] = await pool.query(
+    `SELECT company_id
+     FROM companies
+     WHERE company_id = ?
+       AND account_id = ?`,
+    [companyId, accountId]
+);
 
         if (existing.length === 0) {
-            return res.status(404).json({
+            return res.status(403).json({
                 success: false,
-                message: '해당 기업을 찾을 수 없습니다.'
+                message: '수정 권한이 없습니다.'
             });
         }
 
@@ -306,23 +370,25 @@ router.put('/:id', async (req, res) => {
             result.roadAddress || result.jibunAddress || inputAddress;
 
         // DB의 기업 정보 수정
-        await pool.query(
-            `UPDATE companies
-            SET company_name = ?,
-                address = ?,
-                latitude = ?,
-                longitude = ?,
-                website = ?
-            WHERE company_id = ?`,
-            [
-                name,
-                finalAddress,
-                latitude,
-                longitude,
-                companyWebsite,
-                companyId
-            ]
-        );
+await pool.query(
+    `UPDATE companies
+    SET company_name = ?,
+        address = ?,
+        latitude = ?,
+        longitude = ?,
+        website = ?
+    WHERE company_id = ?
+      AND account_id = ?`,
+    [
+        name,
+        finalAddress,
+        latitude,
+        longitude,
+        companyWebsite,
+        companyId,
+        accountId
+    ]
+);
 
         res.json({
             success: true,
@@ -350,6 +416,16 @@ router.delete('/:id', async (req, res) => {
             });
         }
 
+        // 로그인한 사용자의 포트폴리오 계정 ID 조회
+        const accountId = await getPortfolioAccountId(req);
+
+        if (accountId === null) {
+            return res.status(401).json({
+                success: false,
+                message: '포트폴리오 계정을 찾을 수 없습니다.'
+            });
+        }
+
         const companyId = Number(req.params.id);
 
         if (!Number.isInteger(companyId) || companyId <= 0) {
@@ -360,14 +436,14 @@ router.delete('/:id', async (req, res) => {
         }
 
         const [deleteResult] = await pool.query(
-            'DELETE FROM companies WHERE company_id = ?',
-            [companyId]
-        );
+    'DELETE FROM companies WHERE company_id = ? AND account_id = ?',
+    [companyId, accountId]
+);
 
         if (deleteResult.affectedRows === 0) {
             return res.status(404).json({
                 success: false,
-                message: '삭제할 기업을 찾을 수 없습니다.'
+                message: '삭제할 수 없습니다.'
             });
         }
 

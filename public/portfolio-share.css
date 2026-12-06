@@ -1,0 +1,199 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f4f6fb;
+    color: #263247;
+    font-family: "Segoe UI", "Malgun Gothic", sans-serif;
+}
+
+.share-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: #fff;
+    border-bottom: 1px solid #e5eaf2;
+}
+
+.logo {
+    color: #4778d8;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.back-button {
+    color: #53657f;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.share-container {
+    width: 90%;
+    max-width: 850px;
+    margin: 45px auto;
+}
+
+.share-intro {
+    margin-bottom: 30px;
+}
+
+.eyebrow {
+    color: #4778d8;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.share-intro h1 {
+    margin: 12px 0;
+    font-size: 30px;
+}
+
+.share-intro p {
+    color: #8491a7;
+    line-height: 1.8;
+}
+
+.share-card,
+.share-guide {
+    padding: 32px;
+    margin-bottom: 22px;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(30, 50, 90, 0.05);
+}
+
+.share-card {
+    text-align: center;
+}
+
+.share-icon {
+    font-size: 38px;
+}
+
+.share-card h2 {
+    margin-bottom: 12px;
+}
+
+.status-text {
+    color: #8491a7;
+    line-height: 1.7;
+}
+
+.share-link-area {
+    margin-top: 25px;
+    text-align: left;
+}
+
+.share-link-area label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.link-row {
+    display: flex;
+    gap: 10px;
+}
+
+.link-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 8px;
+    background: #f8faff;
+    color: #53657f;
+}
+
+button {
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #4778d8;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #3565c2;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.button-area {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.revoke-button {
+    background: #e76b6b;
+}
+
+.revoke-button:hover {
+    background: #cf5151;
+}
+
+.message {
+    min-height: 22px;
+    margin-top: 15px;
+    color: #4778d8;
+    font-size: 14px;
+}
+
+.share-guide h2 {
+    font-size: 19px;
+}
+
+.share-guide ul {
+    padding-left: 20px;
+    color: #68778e;
+    line-height: 2;
+    font-size: 14px;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: #9aa5b6;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .share-header {
+        padding: 18px 5%;
+    }
+
+    .share-container {
+        margin: 30px auto;
+    }
+
+    .share-intro h1 {
+        font-size: 25px;
+    }
+
+    .share-card,
+    .share-guide {
+        padding: 22px;
+    }
+
+    .link-row {
+        flex-direction: column;
+    }
+
+    .button-area button {
+        width: 100%;
+    }
+}

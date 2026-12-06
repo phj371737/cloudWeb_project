@@ -182,6 +182,11 @@ function searchCompany() {
         return;
     }
 
+    // GA4 기업 검색 이벤트
+    if (typeof window.trackEvent === 'function') {
+        window.trackEvent('company_search');
+    }
+
     // 대소문자 구분 없이 검색
     const result = markers.find(company =>
         company.name.toLowerCase().includes(keyword.toLowerCase())
@@ -303,6 +308,11 @@ companyForm.addEventListener('submit', async function(event) {
         }
 
         registerMessage.textContent = data.message;
+        
+        // GA4 기업 등록 성공 이벤트
+        if (!isEditing && typeof window.trackEvent === 'function') {
+            window.trackEvent('company_register');
+        }
 
         // 등록 또는 수정 완료 후 지도 갱신
         setTimeout(() => {

@@ -6,6 +6,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>My Portfolio - 대시보드</title>
     <link rel="stylesheet" href="/dashboard.css">
+    <!-- Google Analytics 4 -->
+    <script src="/analytics.js"></script>
 </head>
 <body>
     <header class="navbar">
@@ -62,12 +64,15 @@
                     <span class="coming-soon">준비 중</span>
                 </article>
 
-                <article class="menu-card">
+
+                <a href="/portfolio/share" class="menu-card"
+                   onclick="if (typeof window.trackEvent === 'function') window.trackEvent('portfolio_share');">
                     <span class="menu-icon">🔗</span>
                     <h3>포트폴리오 공유</h3>
                     <p>완성한 포트폴리오를 다른 사람과 공유해 보세요.</p>
-                    <span class="coming-soon">준비 중</span>
-                </article>
+                    <span class="coming-soon">공유 관리하기</span>
+                </a>
+
 
                 <article class="menu-card">
                     <span class="menu-icon">👤</span>

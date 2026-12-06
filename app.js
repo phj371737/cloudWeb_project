@@ -89,6 +89,26 @@ app.get('/portfolio/preview', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'portfolio-preview.html'));
 });
 
+
+// 포트폴리오 공유 관리 화면
+app.get('/portfolio/share', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(
+        path.join(__dirname, 'views', 'portfolio-share.html')
+    );
+});
+
+// 다른 사람이 공유 링크로 접속하는 공개 화면
+app.get('/portfolio/shared/:token', (req, res) => {
+    res.sendFile(
+        path.join(__dirname, 'views', 'portfolio-shared.html')
+    );
+});
+
+
 // 관리자 페이지
 app.get('/admin', requireAdmin, (req, res) => {
     res.sendFile(__dirname + '/views/admin.html');

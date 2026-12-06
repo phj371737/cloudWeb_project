@@ -1,6 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const { pool } = require('../config/database');
+const crypto = require('crypto');
 
 // 로그인한 회원의 포트폴리오 계정 확인 및 생성
 router.get('/account', async (req, res) => {
@@ -1770,5 +1771,266 @@ router.delete('/projects/:id', async (req, res) => {
         });
     }
 });
+
+
+/* =====================================
+   포트폴리오 공유 기능
+===================================== */
+
+// 공유 링크 상태 조회
+router.get('/share/status', async (req, res) => {
+    try {
+        if (!req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: '로그인이 필요합니다.'
+            });
+        }
+
+        const user = req.session.user;
+
+        const [accounts] = await pool.query(
+            `SELECT id FROM portfolio_accounts
+             WHERE provider = ?
+             AND provider_user_id = ?`,
+            [user.provider, user.providerId]
+        );
+
+        if (accounts.length === 0) {
+            return res.json({
+                success: true,
+                shared: false
+            });
+        }
+
+        const [shares] = await pool.query(
+            `SELECT share_token, is_active
+             FROM portfolio_shares
+             WHERE account_id = ?`,
+            [accounts[0].id]
+        );
+
+        const activeShare = shares.length > 0 && shares[0].is_active === 1;
+
+        res.json({
+            success: true,
+            shared: activeShare,
+            shareUrl: activeShare
+                ? `${req.protocol}://${req.get('host')}/portfolio/shared/${shares[0].share_token}`
+                : null
+        });
+
+    } catch (error) {
+        console.error('공유 상태 조회 오류:', error);
+        res.status(500).json({
+            success: false,
+            message: '공유 상태를 확인하지 못했습니다.'
+        });
+    }
+});
+
+
+// 공유 링크 생성 또는 재활성화
+router.post('/share', async (req, res) => {
+    try {
+        if (!req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: '로그인이 필요합니다.'
+            });
+        }
+
+        const user = req.session.user;
+
+        const [accounts] = await pool.query(
+            `SELECT id FROM portfolio_accounts
+             WHERE provider = ?
+             AND provider_user_id = ?`,
+            [user.provider, user.providerId]
+        );
+
+        if (accounts.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: '포트폴리오 계정을 찾을 수 없습니다.'
+            });
+        }
+
+        const accountId = accounts[0].id;
+        const shareToken = crypto.randomUUID();
+
+        await pool.query(
+            `INSERT INTO portfolio_shares
+                (account_id, share_token, is_active)
+             VALUES (?, ?, 1)
+             ON DUPLICATE KEY UPDATE
+                share_token = VALUES(share_token),
+                is_active = 1`,
+            [accountId, shareToken]
+        );
+
+        const shareUrl =
+            `${req.protocol}://${req.get('host')}/portfolio/shared/${shareToken}`;
+
+        res.json({
+            success: true,
+            shareUrl,
+            message: '공유 링크가 생성되었습니다.'
+        });
+
+    } catch (error) {
+        console.error('공유 링크 생성 오류:', error);
+        res.status(500).json({
+            success: false,
+            message: '공유 링크를 생성하지 못했습니다.'
+        });
+    }
+});
+
+
+// 공유 링크 비활성화
+router.delete('/share', async (req, res) => {
+    try {
+        if (!req.session.user) {
+            return res.status(401).json({
+                success: false,
+                message: '로그인이 필요합니다.'
+            });
+        }
+
+        const user = req.session.user;
+
+        const [result] = await pool.query(
+            `UPDATE portfolio_shares ps
+             INNER JOIN portfolio_accounts pa
+                ON ps.account_id = pa.id
+             SET ps.is_active = 0
+             WHERE pa.provider = ?
+             AND pa.provider_user_id = ?`,
+            [user.provider, user.providerId]
+        );
+
+        res.json({
+            success: true,
+            message: '포트폴리오 공유가 해제되었습니다.'
+        });
+
+    } catch (error) {
+        console.error('공유 해제 오류:', error);
+        res.status(500).json({
+            success: false,
+            message: '공유를 해제하지 못했습니다.'
+        });
+    }
+});
+
+
+// 공개 포트폴리오 조회 (로그인 불필요)
+router.get('/share/:token', async (req, res) => {
+    try {
+        const { token } = req.params;
+
+        // UUID 형식 확인
+        if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(token)) {
+            return res.status(404).json({
+                success: false,
+                message: '유효하지 않은 공유 링크입니다.'
+            });
+        }
+
+        const [shares] = await pool.query(
+            `SELECT account_id
+             FROM portfolio_shares
+             WHERE share_token = ?
+             AND is_active = 1`,
+            [token]
+        );
+
+        if (shares.length === 0) {
+            return res.status(404).json({
+                success: false,
+                message: '만료되었거나 존재하지 않는 공유 링크입니다.'
+            });
+        }
+
+        const accountId = shares[0].account_id;
+
+        const [
+            [profiles],
+            [educations],
+            [certificates],
+            [skills],
+            [activities],
+            [projects]
+        ] = await Promise.all([
+            pool.query(
+                `SELECT introduction
+                 FROM portfolio_profiles
+                 WHERE account_id = ?`,
+                [accountId]
+            ),
+            pool.query(
+                `SELECT school_name, major, degree,
+                        start_date, end_date, description
+                 FROM portfolio_educations
+                 WHERE account_id = ?
+                 ORDER BY start_date DESC`,
+                [accountId]
+            ),
+            pool.query(
+                `SELECT certificate_name, issuing_organization,
+                        acquired_date, description
+                 FROM portfolio_certificates
+                 WHERE account_id = ?
+                 ORDER BY acquired_date DESC`,
+                [accountId]
+            ),
+            pool.query(
+                `SELECT skill_name, proficiency, description
+                 FROM portfolio_skills
+                 WHERE account_id = ?
+                 ORDER BY created_at DESC`,
+                [accountId]
+            ),
+            pool.query(
+                `SELECT activity_type, activity_name,
+                        organization, start_date, end_date, description
+                 FROM portfolio_activities
+                 WHERE account_id = ?
+                 ORDER BY start_date DESC`,
+                [accountId]
+            ),
+            pool.query(
+                `SELECT project_name, project_type, start_date,
+                        end_date, participation_role, description,
+                        achievements, external_url
+                 FROM portfolio_projects
+                 WHERE account_id = ?
+                 ORDER BY start_date DESC`,
+                [accountId]
+            )
+        ]);
+
+        res.json({
+            success: true,
+            portfolio: {
+                profile: profiles[0] || {},
+                educations,
+                certificates,
+                skills,
+                activities,
+                projects
+            }
+        });
+
+    } catch (error) {
+        console.error('공개 포트폴리오 조회 오류:', error);
+        res.status(500).json({
+            success: false,
+            message: '포트폴리오를 불러오지 못했습니다.'
+        });
+    }
+});
+
 
 module.exports = router;

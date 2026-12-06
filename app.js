@@ -77,6 +77,14 @@ app.get('/dashboard', (req, res) => {
     res.sendFile(path.join(__dirname, 'views', 'dashboard.html'));
 });
 
+app.get('/my-info', (req, res) => {
+    if (!req.session.user) {
+        return res.redirect('/');
+    }
+
+    res.sendFile(path.join(__dirname, 'views', 'my-info.html'));
+});
+
  // AI 경험 추천 페이지
 app.get('/ai-recommend', (req, res) => {
     if (!req.session.user) {

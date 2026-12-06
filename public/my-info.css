@@ -1,0 +1,140 @@
+.my-info-page {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 40px 24px 70px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 28px;
+    color: #686ff0;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.my-info-header {
+    margin-bottom: 28px;
+}
+
+.my-info-header h1 {
+    margin-bottom: 10px;
+}
+
+.my-info-header p {
+    color: #77778b;
+}
+
+.my-info-card {
+    padding: 32px;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 30px rgba(40, 40, 80, 0.08);
+}
+
+.my-info-profile {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+/* 기본 프로필 아바타 */
+.my-info-avatar {
+    position: relative;
+    flex-shrink: 0;
+    width: 76px;
+    height: 76px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #edf4ff, #dce9ff);
+    border: 1px solid #d2e1fa;
+    font-size: 0;
+    box-shadow: 0 4px 12px rgba(70, 110, 180, 0.12);
+}
+
+/* 얼굴 */
+.my-info-avatar::before {
+    content: '';
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    width: 21px;
+    height: 21px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: #7195cf;
+}
+
+/* 어깨와 몸 */
+.my-info-avatar::after {
+    content: '';
+    position: absolute;
+    bottom: 9px;
+    left: 50%;
+    width: 42px;
+    height: 27px;
+    transform: translateX(-50%);
+    border-radius: 50% 50% 35% 35%;
+    background: #7195cf;
+}
+
+.my-info-profile h2 {
+    margin: 0 0 8px;
+}
+
+.my-info-profile p {
+    margin: 0;
+    color: #77778b;
+}
+
+.my-info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin-top: 12px;
+}
+
+.my-info-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 18px 0;
+    border-bottom: 1px solid #eeeeF5;
+}
+
+.my-info-item span {
+    color: #77778b;
+}
+
+.my-info-item strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.my-info-message {
+    margin-top: 20px;
+    color: #77778b;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .my-info-page {
+        padding: 28px 16px 50px;
+    }
+
+    .my-info-card {
+        padding: 22px;
+    }
+
+    .my-info-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .my-info-item strong {
+        text-align: left;
+    }
+}

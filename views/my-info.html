@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 정보</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/my-info.css">
+</head>
+<body>
+    <main class="my-info-page">
+        <a href="/dashboard" class="back-link">← 대시보드로 돌아가기</a>
+
+        <header class="my-info-header">
+            <h1>👤 내 정보</h1>
+            <p>현재 로그인한 계정 정보를 확인할 수 있어요.</p>
+        </header>
+
+        <section class="my-info-card">
+            <div class="my-info-profile">
+                <div class="my-info-avatar" aria-label="기본 프로필 이미지"></div>
+
+                <div>
+                    <h2 id="user-name">정보를 불러오는 중...</h2>
+                    <p id="user-provider"></p>
+                </div>
+            </div>
+
+            <div class="my-info-details">
+                <div class="my-info-item">
+                    <span>이름</span>
+                    <strong id="user-name-detail">-</strong>
+                </div>
+
+                <div class="my-info-item">
+                    <span>이메일</span>
+                    <strong id="user-email">-</strong>
+                </div>
+
+                <div class="my-info-item">
+                    <span>로그인 방식</span>
+                    <strong id="user-login-method">-</strong>
+                </div>
+            </div>
+
+            <p id="my-info-message" class="my-info-message"></p>
+        </section>
+    </main>
+
+    <script src="/my-info.js"></script>
+</body>
+</html>

@@ -19,6 +19,7 @@
   },
   "homepage": "https://github.com/phj371737/cloudWeb_project#readme",
   "dependencies": {
+    "@google-analytics/data": "^7.3.0",
     "@google/genai": "^3.7.0",
     "axios": "^1.21.1",
     "bcryptjs": "^3.0.3",

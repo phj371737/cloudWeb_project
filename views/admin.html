@@ -52,8 +52,146 @@
             color: #4f46e5;
             font-size: 13px;
         }
+
+
+/* =========================
+   관리자 페이지 전용 디자인
+========================= */
+
+.dashboard {
+    width: 82%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 55px 0 80px;
+}
+
+.welcome {
+    margin-bottom: 45px;
+}
+
+.welcome h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+    color: #202638;
+}
+
+.welcome p {
+    color: #81899a;
+    line-height: 1.7;
+}
+
+.menu-section {
+    margin-top: 30px;
+}
+
+.menu-section h2 {
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.menu-section > p {
+    color: #81899a;
+    margin-bottom: 25px;
+}
+
+/* 분석 카드 가로 정렬 */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    width: 100%;
+}
+
+.menu-card {
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #e9ecf3;
+    border-radius: 14px;
+    background: white;
+    box-shadow: 0 5px 20px rgba(20, 35, 80, 0.04);
+}
+
+.menu-icon {
+    display: block;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.menu-card h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.menu-card p {
+    font-size: 14px;
+    color: #81899a;
+    margin-bottom: 15px;
+}
+
+.menu-card strong {
+    display: block;
+    font-size: 27px;
+    color: #5268d8;
+}
+
+.coming-soon {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    background: #eef2ff;
+    color: #5268d8;
+    font-size: 12px;
+}
+
+/* 인기 페이지 테이블 */
+.admin-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 16px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.admin-table th {
+    background: #f5f7fb;
+}
+
+.admin-message {
+    margin-top: 20px;
+    color: #81899a;
+}
+
+/* 모바일 화면 */
+@media (max-width: 768px) {
+    .dashboard {
+        width: 90%;
+        padding: 35px 0;
+    }
+
+    .menu-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+}
+
+
     </style>
 </head>
+
 <body>
     <header class="navbar">
         <a href="/dashboard" class="logo">MY PORTFOLIO</a>
@@ -66,41 +204,123 @@
             <h1>관리자 페이지</h1>
             <p>서비스 운영과 회원 관리를 위한 공간입니다.</p>
         </section>
-        
+
         <section class="menu-section">
             <h2>사용자 분석</h2>
             <p>
                 사이트 방문 및 사용자 활동 데이터를 확인하는 영역입니다.
             </p>
 
+            <!-- GA4 분석 카드 -->
             <div class="menu-grid">
                 <article class="menu-card">
                     <span class="menu-icon">👥</span>
                     <h3>방문자 분석</h3>
-                    <p>사이트 방문자 수와 방문 흐름을 확인합니다.</p>
-                    <span class="coming-soon">GA 연동 예정</span>
+                    <p>최근 30일 활성 사용자</p>
+                    <strong id="activeUsers">불러오는 중...</strong>
                 </article>
 
                 <article class="menu-card">
                     <span class="menu-icon">📈</span>
                     <h3>페이지 분석</h3>
-                    <p>사용자가 자주 방문하는 페이지를 확인합니다.</p>
-                    <span class="coming-soon">GA 연동 예정</span>
+                    <p>최근 30일 페이지 조회수</p>
+                    <strong id="pageViews">불러오는 중...</strong>
                 </article>
 
                 <article class="menu-card">
                     <span class="menu-icon">⏱️</span>
                     <h3>사용자 활동</h3>
-                    <p>사이트 내 사용자 활동과 이용 흐름을 분석합니다.</p>
-                    <span class="coming-soon">GA 연동 예정</span>
+                    <p>사용자 이벤트 분석</p>
+                    <span class="coming-soon">추가 연동 예정</span>
                 </article>
             </div>
 
-            <p class="admin-message">
-                분석 데이터는 Google Analytics 연동 완료 후 표시됩니다.
+            <!-- 인기 페이지 TOP 10 -->
+            <section style="margin-top: 30px;">
+                <h2>인기 페이지 TOP 10</h2>
+
+                <div class="admin-table-wrap">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>순위</th>
+                                <th>페이지</th>
+                                <th>조회수</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="pageTable">
+                            <tr>
+                                <td colspan="3">불러오는 중...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- GA4 연결 상태 -->
+            <p class="admin-message" id="analyticsMessage">
+                Google Analytics 데이터 불러오는 중...
             </p>
         </section>
-
     </main>
+
+    <!-- GA4 데이터 조회 -->
+    <script>
+        async function loadAnalytics() {
+            try {
+                const response = await fetch('/api/admin/analytics');
+
+                if (!response.ok) {
+                    throw new Error('분석 데이터 조회 실패');
+                }
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    throw new Error(data.message);
+                }
+
+                // 활성 사용자 수
+                document.getElementById('activeUsers').textContent =
+                    Number(data.activeUsers).toLocaleString() + '명';
+
+                // 페이지 조회수
+                document.getElementById('pageViews').textContent =
+                    Number(data.pageViews).toLocaleString() + '회';
+
+                // 인기 페이지 목록
+                const pageTable = document.getElementById('pageTable');
+                pageTable.replaceChildren();
+
+                data.pages.forEach((page, index) => {
+                    const tr = document.createElement('tr');
+
+                    [
+                        index + 1,
+                        page.path,
+                        Number(page.views).toLocaleString() + '회'
+                    ].forEach(value => {
+                        const td = document.createElement('td');
+                        td.textContent = value;
+                        tr.appendChild(td);
+                    });
+
+                    pageTable.appendChild(tr);
+                });
+
+                document.getElementById('analyticsMessage').textContent =
+                    'Google Analytics 연결 성공 · ' + data.period;
+
+            } catch (error) {
+                console.error('GA4 오류:', error);
+
+                document.getElementById('analyticsMessage').textContent =
+                    error.message;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAnalytics);
+    </script>
 </body>
 </html>
